@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pptforge"
+version = "0.1.0"
+description = "把 Word/PDF 文档与 PPT 模板转换为内容丰富、图片多样且完全可编辑的 PowerPoint"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "pptforge contributors" }]
+keywords = ["pptx", "docx", "pdf", "editable", "presentation", "template"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "python-pptx>=1.0.2",
+  "python-docx>=1.1.2",
+  "pymupdf>=1.24.0",
+  "Pillow>=10.0.0",
+  "pydantic>=2.7.0",
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.29.0",
+  "python-multipart>=0.0.9",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "httpx>=0.27.0", "ruff>=0.5.0"]
+
+[project.scripts]
+pptforge = "pptforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pptforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
